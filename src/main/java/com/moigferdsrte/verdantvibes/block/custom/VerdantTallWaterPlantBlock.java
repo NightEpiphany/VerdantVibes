@@ -18,16 +18,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -91,9 +88,10 @@ public class VerdantTallWaterPlantBlock extends VerdantTallPlantBlock implements
     @Override
     @NonNull
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     protected boolean canSurvive(BlockState state, @NonNull LevelReader level, @NonNull BlockPos pos) {
         if (state.getValue(HALF) == DoubleBlockHalf.UPPER) {
@@ -110,11 +108,11 @@ public class VerdantTallWaterPlantBlock extends VerdantTallPlantBlock implements
 
     @Override
     public boolean canPlaceLiquid(
-            LivingEntity player,
+            @Nullable LivingEntity user,
             @NonNull BlockGetter level,
             @NonNull BlockPos pos,
             @NonNull BlockState state,
-            @NonNull Fluid fluid
+            @NonNull FluidState fluidState
     ) {
         return false;
     }

@@ -44,12 +44,11 @@ public final class VillagerInit {
         Set<BlockState> states =
                 Set.copyOf(ModBlocks.GARDENING_TABLE.getStateDefinition().getPossibleStates());
         return PoiTypes.register(
-                BuiltInRegistries.POINT_OF_INTEREST_TYPE,
                 ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, VerdantVibes.id("gardening_poi")),
                 states,
                 1,
                 1
-        );
+        ).value();
     }
 
     private static VillagerProfession createProfession() {
@@ -70,7 +69,7 @@ public final class VillagerInit {
                 holder -> holder.value() == GARDENING_POI,
                 ImmutableSet.of(),
                 ImmutableSet.of(),
-                SoundEvents.FLOWERING_AZALEA_HIT,
+                SoundEvents.GROWING_PLANT_CROP,
                 tradeSets
         );
     }

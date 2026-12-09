@@ -39,7 +39,7 @@ public class BracketMushroomBlock extends Block implements BonemealableBlock, Si
 
     @Override
     public @NonNull FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     public BracketMushroomBlock(BlockBehaviour.Properties properties) {

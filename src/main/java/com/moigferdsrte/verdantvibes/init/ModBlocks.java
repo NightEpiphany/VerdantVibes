@@ -19,7 +19,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -35,7 +35,7 @@ public final class ModBlocks {
                     .mapColor(MapColor.PLANT)
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.CHERRY_SAPLING)
+                    .sound(BlockSoundSets.CHERRY_SAPLING)
                     .offsetType(BlockBehaviour.OffsetType.XZ)
                     .ignitedByLava()
                     .pushReaction(PushReaction.POPPED)),
@@ -59,7 +59,7 @@ public final class ModBlocks {
     public static final Block TALL_DRAGON_TREE = register("tall_dragon_tree",
             new VerdantTallPlantBlock(
                     properties("tall_dragon_tree", MONSTERA)
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .strength(0.2F),
                     List.of(Blocks.SAND), Block.box(2, 0, 3, 13, 16, 13)));
 
@@ -92,7 +92,7 @@ public final class ModBlocks {
                     .mapColor(MapColor.COLOR_BROWN)
                     .noCollision()
                     .instabreak()
-                    .sound(SoundType.GRASS))));
+                    .sound(BlockSoundSets.GRASS))));
 
     public static final Block POTTED_MONSTERA = registerPotted("potted_monstera", MONSTERA);
     public static final Block POTTED_SNAKE_PLANT = registerPotted("potted_snake_plant", SNAKE_PLANT);
